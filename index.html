@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EasyPaisa Iftar Splitter | Professional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            easypaisa: '#00C853',
+            'easypaisa-dark': '#009624',
+            surface: '#F8FAFC',
+          },
+          boxShadow: {
+            'glow': '0 0 20px rgba(0, 200, 83, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: radial-gradient(circle at top right, #e8f5e9, #f8fafc); }
+    .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-slate-800">
+
+<div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-xs">
+  <div class="bg-easypaisa text-white px-6 py-2 rounded-full shadow-lg flex justify-center items-center border-2 border-white/20">
+    <span class="uppercase tracking-widest font-bold text-sm">EasyPaisa App</span>
+  </div>
+</div>
+
+  <div class="max-w-lg mx-auto pt-24 pb-12 px-6">
+    <div class="glass rounded-[2.5rem] shadow-2xl overflow-hidden p-8 md:p-12">
+      
+      <div class="text-center mb-10">
+        <div class="inline-block p-3 bg-easypaisa/10 rounded-2xl mb-4">
+            <svg class="w-8 h-8 text-easypaisa" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        </div>
+        <h1 class="text-3xl font-black tracking-tight text-slate-900">Iftar Bill <span class="text-easypaisa">Splitter</span></h1>
+        <p class="text-slate-500 mt-2 text-sm">Split bills with friends, the EasyPaisa way.</p>
+      </div>
+
+      <form id="splitForm" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-400 ml-1">Total Bill (PKR)</label>
+                <input type="number" id="totalBill" placeholder="0.00" step="0.01" required
+                       class="w-full bg-slate-50 border-0 px-5 py-4 rounded-2xl focus:ring-2 focus:ring-easypaisa transition-all placeholder:text-slate-300 font-semibold text-lg">
+            </div>
+            <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-400 ml-1">Tax / Tip</label>
+                <select id="taxRate" required
+                        class="w-full bg-slate-50 border-0 px-5 py-4 rounded-2xl focus:ring-2 focus:ring-easypaisa transition-all font-semibold text-lg">
+                    <option value="5">5% (Minimal)</option>
+                    <option value="16" selected>16% (Standard)</option>
+                    <option value="20">20% (Generous)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-400 ml-1">Friends Count</label>
+                <input type="number" id="friends" min="1" placeholder="How many?" required
+                       class="w-full bg-slate-50 border-0 px-5 py-4 rounded-2xl focus:ring-2 focus:ring-easypaisa transition-all font-semibold text-lg">
+            </div>
+            <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-400 ml-1">Your Mobile Number</label>
+                <input type="text" id="phone" placeholder="03XXXXXXXXX" maxlength="11" required
+                       class="w-full bg-slate-50 border-0 px-5 py-4 rounded-2xl focus:ring-2 focus:ring-easypaisa transition-all font-semibold text-lg">
+            </div>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-easypaisa hover:bg-easypaisa-dark text-white font-extrabold py-5 rounded-2xl transition-all duration-300 text-lg shadow-glow hover:shadow-easypaisa/40 transform hover:-translate-y-1 active:scale-95">
+          Calculate & Send Request
+        </button>
+      </form>
+
+      <div id="error" class="mt-6 p-4 bg-red-50 text-red-600 rounded-2xl font-semibold text-sm text-center hidden border border-red-100"></div>
+
+      <div id="result" class="mt-10 pt-10 border-t border-slate-100 hidden">
+        <h2 class="text-sm font-black uppercase tracking-[0.2em] text-slate-400 mb-6 text-center">Summary Per Person</h2>
+        <div id="perPersonList" class="grid grid-cols-1 gap-3"></div>
+        
+        <div class="mt-8 p-6 bg-easypaisa/5 rounded-3xl border border-easypaisa/10">
+            <p class="text-center text-xs font-bold text-easypaisa uppercase tracking-widest">Total with Tax</p>
+            <p id="grandTotal" class="text-center text-3xl font-black text-slate-900 mt-1"></p>
+        </div>
+      </div>
+    </div>
+    
+    <p class="text-center text-slate-400 text-xs mt-8 font-medium">© 2026 EasyPaisa Splitter Pro • Built by Muhammad Usman</p>
+  </div>
+
+ <script>
+    const form = document.getElementById('splitForm');
+    const errorDiv = document.getElementById('error');
+    const resultDiv = document.getElementById('result');
+    const list = document.getElementById('perPersonList');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorDiv.classList.add('hidden');
+        
+        try {
+            const total = parseFloat(document.getElementById('totalBill').value);
+            const taxRate = document.getElementById('taxRate').value;
+            const friends = parseInt(document.getElementById('friends').value);
+            const phone = document.getElementById('phone').value.trim();
+
+            // Validation
+            if (!/^03[0-9]{9}$/.test(phone)) throw new Error("Please enter a valid 11-digit EasyPaisa number.");
+            if (isNaN(total) || total <= 0) throw new Error("Amount must be greater than zero.");
+
+            // Calculation
+            const multiplier = { '5': 1.05, '16': 1.16, '20': 1.20 }[taxRate];
+            const finalAmount = total * multiplier;
+            const perPerson = (finalAmount / friends).toFixed(2);
+
+            // Display Results
+            list.innerHTML = '';
+            for (let i = 1; i <= friends; i++) {
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-50 hover:border-easypaisa/20 transition-all';
+                div.innerHTML = `<span class="font-bold text-slate-500">Friend ${i}</span><span class="font-black text-easypaisa">PKR ${perPerson}</span>`;
+                list.appendChild(div);
+            }
+
+            document.getElementById('grandTotal').textContent = `PKR ${finalAmount.toFixed(2)}`;
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+        } catch (err) {
+            errorDiv.textContent = err.message;
+            errorDiv.classList.remove('hidden');
+        }
+    });
+</script> 
+</body>
+</html>
